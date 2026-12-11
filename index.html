@@ -741,7 +741,7 @@ async function editStudent(s) {
 
  async function loadStudents(){
  const {data,error}=await db.from('calon_prs')
- .select('id,nama_penuh,no_kp,kelas,gambar_path,keputusan')
+.select('id,nama_penuh,no_kp,kelas,tarikh_lahir,alamat,no_telefon,gambar_path,keputusan')
   .order('created_at',{ascending:false});
 
  if(error){
