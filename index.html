@@ -810,8 +810,25 @@ img.addEventListener('click', function() {
 
 td1.appendChild(img);
   }
-  const td2=document.createElement('td');
-  td2.textContent=s.nama_penuh;
+ const td2=document.createElement('td');
+
+td2.textContent = s.nama_penuh;
+td2.style.cursor = 'pointer';
+td2.style.color = '#1565c0';
+td2.style.textDecoration = 'underline';
+td2.title = 'Klik untuk melihat maklumat lengkap pelajar';
+
+td2.addEventListener('click', function(){
+  alert(
+    'MAKLUMAT LENGKAP CALON PRS\n\n' +
+    'Nama: ' + (s.nama_penuh || '-') + '\n' +
+    'No. KP: ' + (s.no_kp || '-') + '\n' +
+    'Kelas: ' + (s.kelas || '-') + '\n' +
+    'Tarikh Lahir: ' + (s.tarikh_lahir || '-') + '\n' +
+    'Alamat: ' + (s.alamat || '-') + '\n' +
+    'No. Telefon: ' + (s.no_telefon || '-') 
+  );
+});
   const td3=document.createElement('td');
   td3.textContent=s.no_kp;
   const td4=document.createElement('td');
